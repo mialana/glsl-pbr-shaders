@@ -2,10 +2,9 @@
 #include <ui_mainwindow.h>
 #include "cameracontrolshelp.h"
 
-
-MainWindow::MainWindow(QWidget *parent) :
-    QMainWindow(parent),
-    ui(new Ui::MainWindow)
+MainWindow::MainWindow(QWidget* parent)
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
     ui->mygl->setFocus();
@@ -17,34 +16,15 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(ui->metallicSlider, SIGNAL(valueChanged(int)), ui->mygl, SLOT(slot_setMetallic(int)));
     connect(ui->roughnessSlider, SIGNAL(valueChanged(int)), ui->mygl, SLOT(slot_setRoughness(int)));
     connect(ui->aoSlider, SIGNAL(valueChanged(int)), ui->mygl, SLOT(slot_setAO(int)));
+    connect(ui->displacementSpinBox,
+            SIGNAL(valueChanged(double)),
+            ui->mygl,
+            SLOT(slot_setDisplacement(double)));
 
-    // Create and set up the button group for material selection
-    materialButtonGroup = new QButtonGroup(this);
-    materialButtonGroup->addButton(ui->defaultMaterialRadio);
-    materialButtonGroup->addButton(ui->marbleRadio);
-    materialButtonGroup->addButton(ui->woodRadio);
-    materialButtonGroup->setExclusive(true);
-
-    // Connect material selection radio buttons
-    connect(ui->defaultMaterialRadio, &QRadioButton::toggled, [this](bool checked) {
-        if (checked) {
-            ui->mygl->slot_setUseProceduralMaterials(false);
-        }
-    });
-    connect(ui->marbleRadio, &QRadioButton::toggled, [this](bool checked) {
-        if (checked) {
-            ui->mygl->slot_setUseProceduralMaterials(true);
-            ui->mygl->slot_setUseMarble(true);
-            ui->mygl->slot_setUseWood(false);
-        }
-    });
-    connect(ui->woodRadio, &QRadioButton::toggled, [this](bool checked) {
-        if (checked) {
-            ui->mygl->slot_setUseProceduralMaterials(true);
-            ui->mygl->slot_setUseMarble(false);
-            ui->mygl->slot_setUseWood(true);
-        }
-    });
+    connect(ui->envMapButton, SIGNAL(clicked()), ui->mygl, SLOT(slot_loadEnvMap()));
+    connect(ui->sceneButton, SIGNAL(clicked()), ui->mygl, SLOT(slot_loadScene()));
+    connect(ui->objButton, SIGNAL(clicked()), ui->mygl, SLOT(slot_loadOBJ()));
+    connect(ui->sphereButton, SIGNAL(clicked()), ui->mygl, SLOT(slot_revertToSphere()));
 }
 
 MainWindow::~MainWindow()

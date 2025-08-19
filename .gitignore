@@ -1,4 +1,5 @@
 build*
 *.pro.user
 
-envMaps_scenes
+environment_maps
+models
