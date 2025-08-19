@@ -10,6 +10,7 @@ ShaderProgram::ShaderProgram(OpenGLContext *context)
       attrPos(-1), attrNor(-1), attrCol(-1),
       unifModel(-1), unifModelInvTr(-1), unifViewProj(-1), unifCamPos(-1),
       unifAlbedo(-1), unifMetallic(-1), unifRoughness(-1), unifAO(-1),
+      unifUseProceduralMaterials(-1), unifUseRustedMetal(-1), unifUseMarble(-1), unifUseWood(-1),
       context(context)
 {}
 
@@ -73,6 +74,12 @@ void ShaderProgram::create(const char *vertfile, const char *fragfile)
     unifMetallic   = context->glGetUniformLocation(prog, "u_Metallic");
     unifRoughness  = context->glGetUniformLocation(prog, "u_Roughness");
     unifAO         = context->glGetUniformLocation(prog, "u_AmbientOcclusion");
+
+    // Get material selection uniform locations
+    unifUseProceduralMaterials = context->glGetUniformLocation(prog, "u_UseProceduralMaterials");
+    unifUseRustedMetal = context->glGetUniformLocation(prog, "u_UseRustedMetal");
+    unifUseMarble = context->glGetUniformLocation(prog, "u_UseMarble");
+    unifUseWood = context->glGetUniformLocation(prog, "u_UseWood");
 }
 
 void ShaderProgram::useMe()
@@ -169,6 +176,34 @@ void ShaderProgram::setAO(float ao) {
     if(unifAO != -1)
     {
         context->glUniform1f(unifAO, ao);
+    }
+}
+
+void ShaderProgram::setUseProceduralMaterials(bool use) {
+    useMe();
+    if(unifUseProceduralMaterials != -1) {
+        context->glUniform1i(unifUseProceduralMaterials, use);
+    }
+}
+
+void ShaderProgram::setUseRustedMetal(bool use) {
+    useMe();
+    if(unifUseRustedMetal != -1) {
+        context->glUniform1i(unifUseRustedMetal, use);
+    }
+}
+
+void ShaderProgram::setUseMarble(bool use) {
+    useMe();
+    if(unifUseMarble != -1) {
+        context->glUniform1i(unifUseMarble, use);
+    }
+}
+
+void ShaderProgram::setUseWood(bool use) {
+    useMe();
+    if(unifUseWood != -1) {
+        context->glUniform1i(unifUseWood, use);
     }
 }
 

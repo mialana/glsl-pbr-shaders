@@ -2,12 +2,11 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-
+#include <QButtonGroup>
 
 namespace Ui {
 class MainWindow;
 }
-
 
 class MainWindow : public QMainWindow
 {
@@ -24,7 +23,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+    QButtonGroup *materialButtonGroup;
 };
-
 
 #endif // MAINWINDOW_H

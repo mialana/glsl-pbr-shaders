@@ -3,9 +3,33 @@ Physically-Based Shaders Part I: Point Lights
 
 **University of Pennsylvania, CIS 561: Advanced Computer Graphics, Homework 6**
 
+### Results:
+
+Pennkey: liuamy05
+
+#### HW6
+Demo Render 1:
+![demo](Demo1.png)
+
+Demo Render 2:
+![demo](Demo2.png)
+
+Demo Render 3:
+![demo](Demo3.png)
+
+Extra Credit Material 1 - Marble:
+![demo](Marble.png)
+
+Extra Credit Material 2 - Wood:
+![demo](Wood.png)
+
 Overview
 ------------
-You will implement an OpenGL shader that computes an approximation of the Light Transport Integral. The material model you will use is a microfacet BSDF that can represent some value on the scale of of plasticness to metallicness, and some level of surface roughness. For this assignment, we will assume the only light sources in the scene are point lights, in order to greatly simplify our computations. Recall that the overall formula for this BSDF is <img src="https://render.githubusercontent.com/render/math?math=\color{grey}f(\omega_o, \omega_i) = k_D f_{Lambert}( \omega_o, \omega_i)"> + <img src="https://render.githubusercontent.com/render/math?math=\color{grey}k_S f_{Cook-Torrance}(\omega_o, \omega_i)">
+You will implement an OpenGL shader that computes an approximation of the Light Transport Integral. The material model you will use is a microfacet BSDF that can represent some value on the scale of of plasticness to metallicness, and some level of surface roughness. For this assignment, we will assume the only light sources in the scene are point lights, in order to greatly simplify our computations. Recall that the overall formula for this BSDF is
+
+```math
+f(\omega_o, \omega_i) = k_D f_{\mathrm{Lambert}}( \omega_o, \omega_i) + k_S f_{\mathrm{Cook-Torrance}}(\omega_o, \omega_i)
+```
 
 Here are some example screenshots of what your implementation should look like with varying amounts of roughness and metallicness:
 
@@ -57,7 +81,10 @@ The intensity of each point light's irradiance should be inversely proportional 
 Cook-Torrance BRDF (55 points)
 ----------
 The portion of this BSDF that deals with glossy reflection is the Cook-Torrance BRDF. Recall that this BRDF's formulation is
-<img src="https://render.githubusercontent.com/render/math?math=\color{grey}f_s(\omega_o, \omega_i) = \frac{DFG}{4(\omega_o \cdot n)(\omega_i \cdot n)}">. You must compute its value for each of the light sources in the provided scene (i.e. for each incoming light ray). Refer to the formulas provided in the PBR Shaders lecture slides for the D, F, and G terms.
+```math
+f_s(\omega_o, \omega_i) = \frac{DFG}{4(\omega_o \cdot n)(\omega_i \cdot n)}
+```
+You must compute its value for each of the light sources in the provided scene (i.e. for each incoming light ray). Refer to the formulas provided in the PBR Shaders lecture slides for the D, F, and G terms.
 
 Lambertian BRDF (20 points)
 ----------
@@ -67,7 +94,14 @@ Diffuse and Glossy Coefficients (10 points)
 ----------------
 You must attenuate the Cook-Torrance and Lambertian BSDF components such that they sum up to a value less than or equal to 1. This ensures that the BSDF is energy-conserving, and is thus physically correct.
 
-Recall that <img src="https://render.githubusercontent.com/render/math?math=\color{grey}k_S = F"> and that <img src="https://render.githubusercontent.com/render/math?math=\color{grey}k_D = (1 - Metallic) \times (1 - k_S)">.
+Recall that
+```math
+k_S = F
+```
+and that
+```math
+k_D = (1 - Metallic) \times (1 - k_S)
+```
 
 Ambient light (5 points)
 -------------

@@ -23,6 +23,9 @@ FORMS += forms/mainwindow.ui \
 
 RESOURCES += glsl.qrc \
              obj.qrc
+             
+DISTFILES += ../README.md \
+            ../.gitignore
 
 *-clang*|*-g++* {
     message("Enabling additional warnings")

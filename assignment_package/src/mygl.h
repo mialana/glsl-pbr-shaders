@@ -29,6 +29,11 @@ private:
 
     glm::vec3 m_albedo;
 
+    // Material selection state
+    bool m_useProceduralMaterials;
+    bool m_useRustedMetal;
+    bool m_useMarble;
+    bool m_useWood;
 
 public:
     explicit MyGL(QWidget *parent = nullptr);
@@ -53,6 +58,12 @@ public slots:
     void slot_setMetallic(int);
     void slot_setRoughness(int);
     void slot_setAO(int);
+    
+    // Material selection slots
+    void slot_setUseProceduralMaterials(bool);
+    void slot_setUseRustedMetal(bool);
+    void slot_setUseMarble(bool);
+    void slot_setUseWood(bool);
 };
 
 

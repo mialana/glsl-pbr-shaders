@@ -17,6 +17,34 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(ui->metallicSlider, SIGNAL(valueChanged(int)), ui->mygl, SLOT(slot_setMetallic(int)));
     connect(ui->roughnessSlider, SIGNAL(valueChanged(int)), ui->mygl, SLOT(slot_setRoughness(int)));
     connect(ui->aoSlider, SIGNAL(valueChanged(int)), ui->mygl, SLOT(slot_setAO(int)));
+
+    // Create and set up the button group for material selection
+    materialButtonGroup = new QButtonGroup(this);
+    materialButtonGroup->addButton(ui->defaultMaterialRadio);
+    materialButtonGroup->addButton(ui->marbleRadio);
+    materialButtonGroup->addButton(ui->woodRadio);
+    materialButtonGroup->setExclusive(true);
+
+    // Connect material selection radio buttons
+    connect(ui->defaultMaterialRadio, &QRadioButton::toggled, [this](bool checked) {
+        if (checked) {
+            ui->mygl->slot_setUseProceduralMaterials(false);
+        }
+    });
+    connect(ui->marbleRadio, &QRadioButton::toggled, [this](bool checked) {
+        if (checked) {
+            ui->mygl->slot_setUseProceduralMaterials(true);
+            ui->mygl->slot_setUseMarble(true);
+            ui->mygl->slot_setUseWood(false);
+        }
+    });
+    connect(ui->woodRadio, &QRadioButton::toggled, [this](bool checked) {
+        if (checked) {
+            ui->mygl->slot_setUseProceduralMaterials(true);
+            ui->mygl->slot_setUseMarble(false);
+            ui->mygl->slot_setUseWood(true);
+        }
+    });
 }
 
 MainWindow::~MainWindow()

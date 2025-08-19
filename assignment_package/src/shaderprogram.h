@@ -28,6 +28,12 @@ public:
     int unifRoughness;
     int unifAO;
 
+    // Material selection uniforms
+    int unifUseProceduralMaterials;
+    int unifUseRustedMetal;
+    int unifUseMarble;
+    int unifUseWood;
+
 public:
     ShaderProgram(OpenGLContext* context);
     // Sets up the requisite GL data and shaders from the given .glsl files
@@ -44,6 +50,13 @@ public:
     void setMetallic(float m);
     void setRoughness(float r);
     void setAO(float ao);
+    
+    // Material selection setters
+    void setUseProceduralMaterials(bool use);
+    void setUseRustedMetal(bool use);
+    void setUseMarble(bool use);
+    void setUseWood(bool use);
+
     // Draw the given object to our screen using this ShaderProgram's shaders
     void draw(Drawable &d);
     // Utility function used in create()
